@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inqora — Unified Multisearch Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#0284C7',
+        'sky-bright': '#0EA5E9',
+        'lavender-tint': '#EDE9FE',
+        'lavender-accent': '#7C3AED',
+        'primary': '#006398',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#25005A',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (64px height, 1px hairline bottom border) -->
+    <header class="h-16 w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Left-aligned Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#0284C7"></rect>
+            <rect x="8" y="8" width="14" height="14" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"></rect>
+            <circle cx="15" cy="15" r="2.25" fill="#7C3AED"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Inqora</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#multisearch" aria-current="page" class="relative py-5 font-label text-label-lg text-on-surface">
+            <span data-design-text-token="label-lg">Multisearch</span>
+            <span class="absolute inset-x-0 bottom-0 h-0.5 bg-sky-blue rounded-full" aria-hidden="true"></span>
+          </a>
+          <a href="#pricing" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pricing</span>
+          </a>
+          <a href="#saved" class="inline-flex items-center gap-1.5 py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Saved</span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="#account" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Account</span>
+          </a>
+        </nav>
+
+        <!-- Right-aligned Sign-in / Profile Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Search Workspace -->
+    <main id="multisearch" class="flex-1 flex flex-col items-center justify-center px-gutter-lg md:px-page-margin py-section">
+      <div class="w-full max-w-3xl flex flex-col items-center gap-gutter-xl">
+
+        <!-- Concise Editorial Headline -->
+        <div class="flex flex-col items-center gap-gutter-sm text-center max-w-2xl">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Search across every source from one place</h1>
+        </div>
+
+        <!-- Spacious Multisearch Input Bar -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="inqora-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-[0_2px_8px_rgba(15,23,42,0.04)] focus-within:border-sky-blue transition-colors duration-state-change ease-state-change">
+          <!-- Input Row -->
+          <div class="flex items-center gap-3 pb-3.5 border-b border-outline-variant">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="search-input-01" type="search" aria-label="Search across every source" placeholder="Ask a question or search across web, news, videos, and research..." class="w-full border-0 bg-transparent p-0 font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/65 focus:ring-0">
+          </div>
+
+          <!-- Source Filter Chips & Primary Action -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Source filters">
+              <!-- COMPONENT: chip-filter-active -->
+              <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-source-filter="All" type="button" aria-pressed="true" class="source-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-sky-blue/30 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">All</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-source-filter="Web" type="button" aria-pressed="false" class="source-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Web</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-source-filter="News" type="button" aria-pressed="false" class="source-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">News</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-source-filter="Videos" type="button" aria-pressed="false" class="source-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Videos</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-source-filter="Research" type="button" aria-pressed="false" class="source-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Research</span>
+              </button>
+            </div>
+
+            <!-- Solid Sky-Blue Search Button -->
+            <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Recent Queries Row -->
+        <section aria-label="Recent queries" class="w-full flex flex-col gap-3 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <!-- COMPONENT: typography-label -->
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Recent queries</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 indexed sources</span>
+          </div>
+
+          <div class="flex flex-wrap items-start gap-3">
+            <div class="flex flex-col items-start gap-1">
+              <!-- COMPONENT: chip-suggestion -->
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-query="EU AI Act compliance benchmarks" type="button" class="recent-query-chip inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/15 hover:border-lavender-accent/35 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px] text-lavender-accent" aria-hidden="true">history</span>
+                <span data-design-text-token="label-md">EU AI Act benchmarks</span>
+              </button>
+              <span data-design-text-token="label-sm" class="px-2 font-label text-label-sm text-on-surface-variant tabular-nums">Research · 14m ago</span>
+            </div>
+
+            <div class="flex flex-col items-start gap-1">
+              <!-- COMPONENT: chip-suggestion -->
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-query="PostgreSQL 17 vector indexing" type="button" class="recent-query-chip inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/15 hover:border-lavender-accent/35 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px] text-lavender-accent" aria-hidden="true">history</span>
+                <span data-design-text-token="label-md">PostgreSQL 17 vectors</span>
+              </button>
+              <span data-design-text-token="label-sm" class="px-2 font-label text-label-sm text-on-surface-variant tabular-nums">Web · 2h ago</span>
+            </div>
+
+            <div class="flex flex-col items-start gap-1">
+              <!-- COMPONENT: chip-suggestion -->
+              <button data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" data-query="Solid-state battery supply chain 2026" type="button" class="recent-query-chip inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/15 hover:border-lavender-accent/35 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[15px] text-lavender-accent" aria-hidden="true">history</span>
+                <span data-design-text-token="label-md">Solid-state batteries</span>
+              </button>
+              <span data-design-text-token="label-sm" class="px-2 font-label text-label-sm text-on-surface-variant tabular-nums">News · Yesterday</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.source-chip');
+      const searchInput = document.getElementById('search-input-01');
+      const recentChips = document.querySelectorAll('.recent-query-chip');
+      const form = document.getElementById('inqora-search-form');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-sky-blue/30');
+            c.classList.add('bg-surface', 'text-on-surface-variant', 'border-outline-variant', 'hover:bg-surface-subtle', 'hover:text-on-surface');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface', 'text-on-surface-variant', 'border-outline-variant', 'hover:bg-surface-subtle', 'hover:text-on-surface');
+          chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-sky-blue/30');
+        });
+      });
+
+      recentChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-query');
+          if (q && searchInput) {
+            searchInput.value = q;
+            searchInput.focus();
+          }
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inqora — Sign In &amp; Create Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#0284C7',
+        'sky-bright': '#0EA5E9',
+        'lavender-tint': '#EDE9FE',
+        'lavender-accent': '#7C3AED',
+        'primary': '#006398',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#25005A',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Bar (64px height, 1px hairline bottom border) -->
+    <header class="h-16 w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Left-aligned Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#0284C7"></rect>
+            <rect x="8" y="8" width="14" height="14" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"></rect>
+            <circle cx="15" cy="15" r="2.25" fill="#7C3AED"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Inqora</span>
+        </a>
+
+        <!-- Back to search link -->
+        <a href="#search" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to search</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Single-Column Auth Workspace -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-lg py-section">
+      <div class="w-full max-w-md flex flex-col gap-gutter-md">
+
+        <!-- Auth Card -->
+        <section aria-label="Authentication" class="w-full rounded-lg border border-outline-variant bg-surface p-gutter-xl shadow-[0_2px_8px_rgba(15,23,42,0.04)] flex flex-col gap-gutter-lg">
+
+          <!-- Mode Switch Tabs -->
+          <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-1 rounded bg-surface-subtle border border-outline-variant gap-1">
+            <button id="tab-signin" role="tab" aria-selected="true" type="button" class="auth-tab py-2 px-3 rounded-sm bg-surface text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Sign In</span>
+            </button>
+            <button id="tab-signup" role="tab" aria-selected="false" type="button" class="auth-tab py-2 px-3 rounded-sm bg-transparent text-on-surface-variant border border-transparent hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Create Account</span>
+            </button>
+          </div>
+
+          <!-- Header Copy -->
+          <div class="flex flex-col gap-1">
+            <h1 id="auth-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Welcome back
+            </h1>
+            <p id="auth-subheading" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Sign in to access your saved sources and recent multisearch history.
+            </p>
+          </div>
+
+          <!-- Form -->
+          <form id="inqora-auth-form" class="flex flex-col gap-gutter-md" novalidate>
+
+            <!-- Full Name (shown on Create Account) -->
+            <div id="fullname-field" class="hidden flex-col gap-1.5">
+              <label for="auth-fullname" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Full name
+              </label>
+              <input id="auth-fullname" type="text" autocomplete="name" placeholder="Maya Lin" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/65 focus:border-sky-blue focus:ring-1 focus:ring-sky-blue transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <!-- Email -->
+            <div class="flex flex-col gap-1.5">
+              <label for="auth-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Email address
+              </label>
+              <input id="auth-email" type="email" autocomplete="email" placeholder="you@company.com" required class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/65 focus:border-sky-blue focus:ring-1 focus:ring-sky-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Use your work or personal email address.
+              </span>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="auth-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Password
+                </label>
+                <a id="forgot-link" href="#forgot-password" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                  Forgot password?
+                </a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password" required class="w-full rounded border border-outline-variant bg-surface pl-3.5 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/65 focus:border-sky-blue focus:ring-1 focus:ring-sky-blue transition-colors duration-state-change ease-state-change">
+                <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="password-helper" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Minimum 8 characters, including at least one number.
+              </span>
+            </div>
+
+            <!-- Full-Width Sky-Blue Submit Button -->
+            <button id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+              <span id="auth-submit-label" data-design-text-token="label-lg">Sign in to Inqora</span>
+            </button>
+          </form>
+
+        </section>
+
+        <!-- Subtle Light-Purple Note Below -->
+        <aside aria-label="Free plan benefits" class="w-full rounded-md bg-lavender-tint border border-lavender-accent/15 px-gutter-md py-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-lavender-accent mt-0.5 shrink-0" aria-hidden="true">bookmark_added</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container text-pretty">
+            Includes 25 free unified multisearch queries per day and automatic saved history across Web, News, Videos, and Docs.
+          </p>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabSignin = document.getElementById('tab-signin');
+      const tabSignup = document.getElementById('tab-signup');
+      const fullnameField = document.getElementById('fullname-field');
+      const authHeading = document.getElementById('auth-heading');
+      const authSubheading = document.getElementById('auth-subheading');
+      const forgotLink = document.getElementById('forgot-link');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const passwordInput = document.getElementById('auth-password');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const form = document.getElementById('inqora-auth-form');
+
+      function setMode(mode) {
+        const isSignup = mode === 'signup';
+        tabSignin.setAttribute('aria-selected', String(!isSignup));
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+
+        if (isSignup) {
+          tabSignup.classList.remove('bg-transparent', 'text-on-surface-variant', 'border-transparent');
+          tabSignup.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+          tabSignin.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+          tabSignin.classList.add('bg-transparent', 'text-on-surface-variant', 'border-transparent');
+
+          fullnameField.classList.remove('hidden');
+          fullnameField.classList.add('flex');
+          forgotLink.classList.add('hidden');
+          authHeading.textContent = 'Create your account';
+          authSubheading.textContent = 'Start searching across every source from one unified workspace.';
+          submitLabel.textContent = 'Create account';
+          passwordInput.setAttribute('autocomplete', 'new-password');
+        } else {
+          tabSignin.classList.remove('bg-transparent', 'text-on-surface-variant', 'border-transparent');
+          tabSignin.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+          tabSignup.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+          tabSignup.classList.add('bg-transparent', 'text-on-surface-variant', 'border-transparent');
+
+          fullnameField.classList.add('hidden');
+          fullnameField.classList.remove('flex');
+          forgotLink.classList.remove('hidden');
+          authHeading.textContent = 'Welcome back';
+          authSubheading.textContent = 'Sign in to access your saved sources and recent multisearch history.';
+          submitLabel.textContent = 'Sign in to Inqora';
+          passwordInput.setAttribute('autocomplete', 'current-password');
+        }
+      }
+
+      tabSignin.addEventListener('click', () => setMode('signin'));
+      tabSignup.addEventListener('click', () => setMode('signup'));
+
+      if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

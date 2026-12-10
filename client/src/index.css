@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Accent */
+    --c-sky-blue: 124 58 237;
+    --c-sky-bright: 147 51 234;
+    --c-lavender-tint: 243 232 255;
+    --c-lavender-accent: 126 34 206;
+
+    /* Primary */
+    --c-primary: 126 34 206;
+    --c-primary-hover: 107 33 168;
+    --c-soft-tint: 245 240 255;
+    --c-on-primary: 255 255 255;
+    --c-primary-container: 243 232 255;
+    --c-on-primary-container: 59 7 100;
+
+    /* Secondary */
+    --c-secondary: 168 85 247;
+    --c-on-secondary: 255 255 255;
+    --c-secondary-container: 250 245 255;
+    --c-on-secondary-container: 59 7 100;
+
+    /* Surfaces */
+    --c-surface: 255 255 255;
+    --c-surface-subtle: 250 248 253;
+    --c-surface-container-low: 250 248 253;
+    --c-surface-container: 245 241 251;
+    --c-surface-container-high: 235 229 244;
+    --c-on-surface: 24 16 38;
+    --c-on-surface-variant: 92 82 112;
+    --c-outline: 158 148 176;
+    --c-outline-variant: 231 225 240;
+
+    /* Status */
+    --c-error: 190 24 93;
+    --c-on-error: 255 255 255;
+    --c-success: 21 108 82;
+    --c-success-container: 226 247 240;
+    --c-warning: 154 82 8;
+    --c-warning-container: 253 243 222;
+    --c-danger: 190 24 93;
+    --c-danger-container: 253 232 243;
+
+    /* Elevation */
+    --shadow-soft: 0 1px 2px rgba(24, 16, 38, 0.05), 0 1px 3px rgba(24, 16, 38, 0.06);
+    --shadow-card: 0 1px 2px rgba(24, 16, 38, 0.05), 0 10px 24px -14px rgba(88, 28, 135, 0.22);
+    --shadow-elevated: 0 16px 40px rgba(88, 28, 135, 0.16);
+    --shadow-glow: 0 10px 26px -12px rgba(126, 34, 206, 0.34);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* Accent */
+    --c-sky-blue: 192 132 252;
+    --c-sky-bright: 216 180 254;
+    --c-lavender-tint: 45 28 71;
+    --c-lavender-accent: 168 85 247;
+
+    /* Primary */
+    --c-primary: 168 85 247;
+    --c-primary-hover: 192 132 252;
+    --c-soft-tint: 33 21 53;
+    --c-on-primary: 255 255 255;
+    --c-primary-container: 52 30 82;
+    --c-on-primary-container: 233 213 255;
+
+    /* Secondary */
+    --c-secondary: 192 132 252;
+    --c-on-secondary: 26 13 44;
+    --c-secondary-container: 52 30 82;
+    --c-on-secondary-container: 233 213 255;
+
+    /* Surfaces */
+    --c-surface: 9 9 12;
+    --c-surface-subtle: 15 15 19;
+    --c-surface-container-low: 19 19 23;
+    --c-surface-container: 26 26 31;
+    --c-surface-container-high: 38 38 45;
+    --c-on-surface: 240 240 245;
+    --c-on-surface-variant: 160 160 175;
+    --c-outline: 92 92 105;
+    --c-outline-variant: 40 40 48;
+
+    /* Status */
+    --c-error: 255 138 176;
+    --c-on-error: 43 6 22;
+    --c-success: 134 239 196;
+    --c-success-container: 12 46 38;
+    --c-warning: 253 224 130;
+    --c-warning-container: 58 42 8;
+    --c-danger: 255 138 176;
+    --c-danger-container: 66 14 38;
+
+    /* Elevation */
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.45), 0 14px 30px -16px rgba(0, 0, 0, 0.7);
+    --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.65);
+    --shadow-glow: 0 12px 30px -12px rgba(168, 85, 247, 0.5);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+
+  ::selection {
+    @apply bg-primary-container text-on-primary-container;
+  }
+
+  input[type='search']::-webkit-search-decoration,
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-results-button,
+  input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus,
+  button:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-surface-container rounded-sm;
+  }
+
+  .skeleton::after {
+    @apply absolute inset-0 animate-shimmer;
+    content: '';
+    background-image: linear-gradient(
+      90deg,
+      rgba(168, 85, 247, 0) 0,
+      rgba(168, 85, 247, 0.18) 50%,
+      rgba(168, 85, 247, 0) 100%
+    );
+    transform: translateX(-100%);
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    @apply bg-surface-container-high rounded-full;
+  }
+
+  .accent-text {
+    @apply text-sky-blue;
+  }
+
+  .card-lift {
+    @apply transition-colors duration-state-change ease-state-change hover:border-sky-blue/35;
+  }
+
+  .glass-panel {
+    @apply border border-outline-variant bg-surface/80 backdrop-blur-xl;
+  }
+}

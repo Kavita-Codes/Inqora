@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inqora — Account &amp; Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#0284C7',
+        'sky-bright': '#0EA5E9',
+        'lavender-tint': '#EDE9FE',
+        'lavender-accent': '#7C3AED',
+        'primary': '#006398',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#25005A',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (64px height, 1px hairline bottom border — Shell Parity) -->
+    <header class="h-16 w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Left-aligned Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#0284C7"></rect>
+            <rect x="8" y="8" width="14" height="14" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"></rect>
+            <circle cx="15" cy="15" r="2.25" fill="#7C3AED"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Inqora</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#multisearch" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Multisearch</span>
+          </a>
+          <a href="#pricing" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pricing</span>
+          </a>
+          <a href="#saved" class="inline-flex items-center gap-1.5 py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Saved</span>
+            <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="#account" aria-current="page" class="relative py-5 font-label text-label-lg text-on-surface">
+            <span data-design-text-token="label-lg">Account</span>
+            <span class="absolute inset-x-0 bottom-0 h-0.5 bg-sky-blue rounded-full" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <!-- Right-aligned Profile Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Maya Lin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Account Dashboard Content -->
+    <main id="account" class="flex-1 w-full bg-surface-subtle">
+      <div class="max-w-4xl mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-lg">
+
+        <!-- Profile Header -->
+        <section aria-label="User profile" class="rounded-lg border border-outline-variant bg-surface p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container border border-sky-blue/25 flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md">ML</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Maya Lin</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">maya.lin@company.com</p>
+            </div>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Sign out</span>
+          </button>
+        </section>
+
+        <!-- Membership Status Card -->
+        <section aria-label="Membership status" class="rounded-lg border border-outline-variant bg-surface p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">1 Year Membership</h2>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/20 font-label text-label-sm">
+                  Active
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Unlimited parallel multisearch queries and synced saved history across all sources.
+              </p>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-lg">Upgrade / Renew Plan</span>
+            </button>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Start date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Dec 7, 2026</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Renewal date</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Dec 7, 2027</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Billing cycle</dt>
+              <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">₹4,199 / year</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Activity & Billing Tabs -->
+        <section aria-label="Account activity" class="rounded-lg border border-outline-variant bg-surface overflow-hidden">
+
+          <!-- Tab Header -->
+          <div role="tablist" aria-label="Account sections" class="flex items-center gap-2 px-gutter-xl border-b border-outline-variant bg-surface">
+            <button id="tab-history" role="tab" aria-selected="true" aria-controls="panel-history" type="button" class="account-tab relative py-3.5 px-2 font-label text-label-md text-primary border-b-2 border-sky-blue transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Recent Search History</span>
+            </button>
+            <button id="tab-receipts" role="tab" aria-selected="false" aria-controls="panel-receipts" type="button" class="account-tab relative py-3.5 px-2 font-label text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Payment Receipts</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Recent Search History (Active) -->
+          <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" class="divide-y divide-outline-variant">
+            <div class="px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">EU AI Act compliance benchmarks</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All sources</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 7, 2026 · 09:18 AM</span>
+                </div>
+              </div>
+              <a href="#multisearch" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+                Run again
+              </a>
+            </div>
+
+            <div class="px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">PostgreSQL 17 vector indexing</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Web</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 7, 2026 · 07:42 AM</span>
+                </div>
+              </div>
+              <a href="#multisearch" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+                Run again
+              </a>
+            </div>
+
+            <div class="px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Solid-state battery supply chain 2026</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">News</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 6, 2026 · 04:15 PM</span>
+                </div>
+              </div>
+              <a href="#multisearch" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+                Run again
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 2: Payment Receipts (Hidden by default) -->
+          <div id="panel-receipts" role="tabpanel" aria-labelledby="tab-receipts" class="hidden divide-y divide-outline-variant">
+            <div class="px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">1 Year Membership</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Dec 7, 2026 · Razorpay #pay_P9xK2m4L</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">₹4,199</span>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/20 font-label text-label-sm">Paid</span>
+              </div>
+            </div>
+
+            <div class="px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">6 Months Membership</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Jun 7, 2026 · Razorpay #pay_M4tQ8n1R</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">₹2,499</span>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/20 font-label text-label-sm">Paid</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabHistory = document.getElementById('tab-history');
+      const tabReceipts = document.getElementById('tab-receipts');
+      const panelHistory = document.getElementById('panel-history');
+      const panelReceipts = document.getElementById('panel-receipts');
+
+      function selectTab(activeTab, inactiveTab, showPanel, hidePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.classList.remove('text-on-surface-variant', 'border-transparent');
+        activeTab.classList.add('text-primary', 'border-sky-blue');
+
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.classList.remove('text-primary', 'border-sky-blue');
+        inactiveTab.classList.add('text-on-surface-variant', 'border-transparent');
+
+        showPanel.classList.remove('hidden');
+        hidePanel.classList.add('hidden');
+      }
+
+      if (tabHistory && tabReceipts && panelHistory && panelReceipts) {
+        tabHistory.addEventListener('click', () => selectTab(tabHistory, tabReceipts, panelHistory, panelReceipts));
+        tabReceipts.addEventListener('click', () => selectTab(tabReceipts, tabHistory, panelReceipts, panelHistory));
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inqora — Multisearch Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#0284C7',
+        'sky-bright': '#0EA5E9',
+        'lavender-tint': '#EDE9FE',
+        'lavender-accent': '#7C3AED',
+        'primary': '#006398',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#25005A',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (64px height, 1px hairline bottom border — Shell Parity) -->
+    <header class="h-16 w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Left-aligned Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#0284C7"></rect>
+            <rect x="8" y="8" width="14" height="14" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"></rect>
+            <circle cx="15" cy="15" r="2.25" fill="#7C3AED"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Inqora</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#multisearch" aria-current="page" class="relative py-5 font-label text-label-lg text-on-surface">
+            <span data-design-text-token="label-lg">Multisearch</span>
+            <span class="absolute inset-x-0 bottom-0 h-0.5 bg-sky-blue rounded-full" aria-hidden="true"></span>
+          </a>
+          <a href="#pricing" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pricing</span>
+          </a>
+          <a href="#saved" class="inline-flex items-center gap-1.5 py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Saved</span>
+            <span id="saved-nav-count" data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm tabular-nums">12</span>
+          </a>
+          <a href="#account" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Account</span>
+          </a>
+        </nav>
+
+        <!-- Right-aligned Sign-in / Profile Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Top Search Header -->
+    <section aria-label="Search controls" class="sticky top-0 z-20 w-full bg-surface border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-lg md:px-page-margin pt-gutter-md pb-0 flex flex-col gap-gutter-md">
+
+        <!-- Active Query Input & Usage Indicator Row -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <!-- Active Query Form -->
+          <form id="results-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex-1 flex items-center gap-3 rounded border border-outline-variant bg-surface px-3.5 py-2 shadow-[0_2px_8px_rgba(15,23,42,0.04)] focus-within:border-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="results-search-input" type="search" value="EU AI Act compliance benchmarks" aria-label="Search query" placeholder="Search across web, news, videos, and docs..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/65 focus:ring-0">
+            <button type="submit" aria-label="Run search" class="inline-flex items-center justify-center px-4 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </form>
+
+          <!-- Subtle Usage Indicator -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">18 of 25 daily queries left</span>
+            <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/15 font-label text-label-sm">Free plan</span>
+          </div>
+        </div>
+
+        <!-- Source Filter Tabs & Sort/Filter Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Source filter tabs">
+            <button role="tab" aria-selected="true" data-tab="All" type="button" class="source-tab relative px-3.5 py-2.5 font-label text-label-md text-primary border-b-2 border-sky-blue whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button role="tab" aria-selected="false" data-tab="Web" type="button" class="source-tab relative px-3.5 py-2.5 font-label text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Web</span>
+            </button>
+            <button role="tab" aria-selected="false" data-tab="News" type="button" class="source-tab relative px-3.5 py-2.5 font-label text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">News</span>
+            </button>
+            <button role="tab" aria-selected="false" data-tab="Videos" type="button" class="source-tab relative px-3.5 py-2.5 font-label text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Videos</span>
+            </button>
+            <button role="tab" aria-selected="false" data-tab="Docs" type="button" class="source-tab relative px-3.5 py-2.5 font-label text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Docs</span>
+            </button>
+          </div>
+
+          <!-- Sort & Filter Controls -->
+          <div class="flex items-center gap-2 pb-2">
+            <label for="sort-select" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sort:</label>
+            <select id="sort-select" aria-label="Sort results" class="rounded-sm border border-outline-variant bg-surface-subtle py-1 pl-2.5 pr-7 font-label text-label-sm text-on-surface focus:border-sky-blue focus:ring-0">
+              <option value="relevance">Relevance</option>
+              <option value="recent">Most recent</option>
+              <option value="authority">Source authority</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Main Search Results List -->
+    <main class="flex-1 w-full bg-surface-subtle">
+      <div class="max-w-5xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Understated Results Metadata Header -->
+        <div class="flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Showing <span id="visible-count">6</span> of 48 results
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">0.34s</span>
+        </div>
+
+        <!-- Search Result Cards -->
+        <div id="results-list" class="grid grid-cols-1 gap-gutter-md">
+
+          <!-- Result 1 (Docs — Pre-saved in Soft Purple) -->
+          <article data-source="Docs" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Docs</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">eur-lex.europa.eu</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Nov 18, 2026</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="true" aria-label="Remove bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm bg-lavender-tint text-lavender-accent border border-lavender-accent/30 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-1" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                Regulation (EU) 2024/1689 — Annex III High-Risk AI Evaluation Standards
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              Official harmonized technical benchmarks for conformity assessment, logging retention, and human oversight documentation required before market deployment across member states.
+            </p>
+          </article>
+
+          <!-- Result 2 (Web) -->
+          <article data-source="Web" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Web</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">aiact-observatory.org</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Dec 2, 2026</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="false" aria-label="Save bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant border border-transparent hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-2" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                2026 Enterprise Readiness Matrix for GPAI Systemic Risk Thresholds
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              Comparative breakdown of compute-based reporting obligations, red-teaming audit protocols, and open-weight model exemptions across 42 enterprise deployments.
+            </p>
+          </article>
+
+          <!-- Result 3 (News) -->
+          <article data-source="News" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">News</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ft.com</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 hours ago</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="false" aria-label="Save bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant border border-transparent hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-3" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                Brussels AI Office Publishes Finalized Incident Reporting Templates
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              National supervisory authorities will begin accepting standardized quarterly robustness logs in Q1 2027, giving foundation model providers a unified filing schema.
+            </p>
+          </article>
+
+          <!-- Result 4 (Videos — Pre-saved in Soft Purple) -->
+          <article data-source="Videos" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Videos</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">youtube.com · 24:18</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Nov 29, 2026</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="true" aria-label="Remove bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm bg-lavender-tint text-lavender-accent border border-lavender-accent/30 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-4" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                Implementing Automated Model Cards &amp; Provenance Watermarking in CI/CD
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              Technical walkthrough demonstrating how engineering teams automate Article 50 synthetic content disclosures and dataset lineage checks during release pipelines.
+            </p>
+          </article>
+
+          <!-- Result 5 (Docs) -->
+          <article data-source="Docs" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Docs</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">cen.eu</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Oct 21, 2026</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="false" aria-label="Save bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant border border-transparent hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-5" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                CEN-CENELEC JTC 21 Draft Standard on Bias Testing &amp; Data Governance
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              Technical specification defining statistical parity metrics, representative sampling thresholds, and audit-ready error reporting for regulated decision systems.
+            </p>
+          </article>
+
+          <!-- Result 6 (Web) -->
+          <article data-source="Web" class="result-card rounded-md border border-outline-variant bg-surface p-gutter-lg hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Web</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">stanford-crfm.edu</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Nov 11, 2026</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" aria-label="Open external source" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </button>
+                <button type="button" aria-pressed="false" aria-label="Save bookmark" class="bookmark-btn inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant border border-transparent hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">
+              <a href="#result-6" data-design-text-token="title-md" class="hover:text-sky-blue transition-colors duration-state-change ease-state-change">
+                Foundation Model Transparency Index: EU AI Act Alignment Benchmarks
+              </a>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+              Empirical evaluation scoring 18 major foundation models across copyright disclosure, energy reporting, and downstream risk documentation requirements.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Clean Pagination Controls -->
+        <nav aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Page 1 of 8</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" disabled class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-outline-variant bg-surface-subtle text-on-surface-variant font-label text-label-md cursor-not-allowed">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-md">Previous</span>
+            </button>
+            <button type="button" aria-current="page" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary text-on-primary font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">1</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">2</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">3</span>
+            </button>
+            <span data-design-text-token="label-md" class="px-1.5 font-label text-label-md text-on-surface-variant">…</span>
+            <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">8</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Next</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </nav>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.source-tab');
+      const cards = document.querySelectorAll('.result-card');
+      const visibleCount = document.getElementById('visible-count');
+      const bookmarkBtns = document.querySelectorAll('.bookmark-btn');
+      const savedNavCount = document.getElementById('saved-nav-count');
+      const form = document.getElementById('results-search-form');
+      let savedCount = 12;
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selected = tab.getAttribute('data-tab');
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('text-primary', 'border-sky-blue');
+            t.classList.add('text-on-surface-variant', 'border-transparent');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-on-surface-variant', 'border-transparent');
+          tab.classList.add('text-primary', 'border-sky-blue');
+
+          let count = 0;
+          cards.forEach((card) => {
+            const src = card.getAttribute('data-source');
+            if (selected === 'All' || src === selected) {
+              card.classList.remove('hidden');
+              count++;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+          if (visibleCount) visibleCount.textContent = String(count);
+        });
+      });
+
+      bookmarkBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isSaved = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (isSaved) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', 'Save bookmark');
+            btn.classList.remove('bg-lavender-tint', 'text-lavender-accent', 'border-lavender-accent/30');
+            btn.classList.add('text-on-surface-variant', 'border-transparent', 'hover:bg-surface-subtle', 'hover:text-on-surface');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+            savedCount = Math.max(0, savedCount - 1);
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', 'Remove bookmark');
+            btn.classList.remove('text-on-surface-variant', 'border-transparent', 'hover:bg-surface-subtle', 'hover:text-on-surface');
+            btn.classList.add('bg-lavender-tint', 'text-lavender-accent', 'border-lavender-accent/30');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            savedCount += 1;
+          }
+          if (savedNavCount) savedNavCount.textContent = String(savedCount);
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

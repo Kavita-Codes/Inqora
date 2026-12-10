@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inqora — Saved Searches</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-blue': '#0284C7',
+        'sky-bright': '#0EA5E9',
+        'lavender-tint': '#EDE9FE',
+        'lavender-accent': '#7C3AED',
+        'primary': '#006398',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E7F2FF',
+        'on-primary-container': '#001D31',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#25005A',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (64px height, 1px hairline bottom border — Shell Parity) -->
+    <header class="h-16 w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto h-full px-gutter-lg md:px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Left-aligned Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-blue rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="4" fill="#0284C7"></rect>
+            <rect x="8" y="8" width="14" height="14" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"></rect>
+            <circle cx="15" cy="15" r="2.25" fill="#7C3AED"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Inqora</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#multisearch" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Multisearch</span>
+          </a>
+          <a href="#pricing" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pricing</span>
+          </a>
+          <a href="#saved" aria-current="page" class="relative inline-flex items-center gap-1.5 py-5 font-label text-label-lg text-on-surface">
+            <span data-design-text-token="label-lg">Saved</span>
+            <span id="nav-saved-badge" data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm tabular-nums">5</span>
+            <span class="absolute inset-x-0 bottom-0 h-0.5 bg-sky-blue rounded-full" aria-hidden="true"></span>
+          </a>
+          <a href="#account" class="py-5 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Account</span>
+          </a>
+        </nav>
+
+        <!-- Right-aligned Profile Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Maya Lin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Saved Searches Content -->
+    <main id="saved" class="flex-1 w-full bg-surface-subtle">
+      <div class="max-w-4xl mx-auto px-gutter-lg md:px-page-margin py-section flex flex-col gap-gutter-lg">
+
+        <!-- Page Header & Filter Input -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Saved Searches
+            </h1>
+            <span id="saved-count-pill" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-lavender-tint text-on-secondary-container border border-lavender-accent/20 font-label text-label-sm tabular-nums">
+              5 saved
+            </span>
+          </div>
+
+          <!-- Filter Saved Input -->
+          <div class="w-full md:w-72 flex items-center gap-2 rounded border border-outline-variant bg-surface px-3 py-2 focus-within:border-sky-blue transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="filter-saved-input" type="search" aria-label="Filter saved searches" placeholder="Filter saved items..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/65 focus:ring-0">
+          </div>
+        </header>
+
+        <!-- Saved Searches List -->
+        <section id="saved-list" aria-label="Bookmarked queries and results" class="flex flex-col gap-3">
+
+          <!-- Item 1 -->
+          <article class="saved-item rounded-md border border-outline-variant bg-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                Regulation (EU) 2024/1689 — Annex III High-Risk AI Evaluation Standards
+              </h2>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Docs</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm">eur-lex.europa.eu</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Saved Dec 7, 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Run Search</span>
+              </button>
+              <button type="button" aria-label="Remove saved item" class="remove-saved-btn inline-flex items-center justify-center px-3 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="saved-item rounded-md border border-outline-variant bg-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                Implementing Automated Model Cards &amp; Provenance Watermarking in CI/CD
+              </h2>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Videos</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm">youtube.com</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Saved Dec 6, 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Run Search</span>
+              </button>
+              <button type="button" aria-label="Remove saved item" class="remove-saved-btn inline-flex items-center justify-center px-3 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="saved-item rounded-md border border-outline-variant bg-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                PostgreSQL 17 vector indexing benchmarks
+              </h2>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All sources</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm">Query</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Saved Dec 4, 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Run Search</span>
+              </button>
+              <button type="button" aria-label="Remove saved item" class="remove-saved-btn inline-flex items-center justify-center px-3 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="saved-item rounded-md border border-outline-variant bg-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                Solid-state battery supply chain 2026
+              </h2>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">News</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm">Query</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Saved Dec 2, 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Run Search</span>
+              </button>
+              <button type="button" aria-label="Remove saved item" class="remove-saved-btn inline-flex items-center justify-center px-3 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="saved-item rounded-md border border-outline-variant bg-surface p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-sky-blue/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                Foundation Model Transparency Index: EU AI Act Alignment
+              </h2>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Web</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lavender-tint text-on-secondary-container font-label text-label-sm">stanford-crfm.edu</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Saved Nov 29, 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Run Search</span>
+              </button>
+              <button type="button" aria-label="Remove saved item" class="remove-saved-btn inline-flex items-center justify-center px-3 py-2 rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Remove</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Clean Empty State Card (Shown when list or filter is empty) -->
+        <section id="empty-state-card" aria-label="No saved searches" class="hidden rounded-lg border border-outline-variant bg-surface p-section flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-lavender-tint text-lavender-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bookmark_border</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+              No saved searches yet
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Bookmark queries or results from your multisearch workspace to revisit them here anytime.
+            </p>
+          </div>
+          <a href="#multisearch" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-sky-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-blue transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore Multisearch</span>
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterInput = document.getElementById('filter-saved-input');
+      const countPill = document.getElementById('saved-count-pill');
+      const navBadge = document.getElementById('nav-saved-badge');
+      const emptyCard = document.getElementById('empty-state-card');
+      const savedList = document.getElementById('saved-list');
+
+      function updateView() {
+        const items = Array.from(document.querySelectorAll('.saved-item'));
+        const q = (filterInput ? filterInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          if (!q || text.includes(q)) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (countPill) countPill.textContent = `${items.length} saved`;
+        if (navBadge) navBadge.textContent = String(items.length);
+
+        if (visibleCount === 0) {
+          savedList.classList.add('hidden');
+          emptyCard.classList.remove('hidden');
+          emptyCard.classList.add('flex');
+        } else {
+          savedList.classList.remove('hidden');
+          emptyCard.classList.add('hidden');
+          emptyCard.classList.remove('flex');
+        }
+      }
+
+      if (filterInput) {
+        filterInput.addEventListener('input', updateView);
+      }
+
+      document.querySelectorAll('.remove-saved-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.saved-item');
+          if (row) row.remove();
+          updateView();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
