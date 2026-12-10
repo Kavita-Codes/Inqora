@@ -10,7 +10,9 @@ import {
   generateResults
 } from './mockData'
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK_API !== 'false'
+const USE_MOCK =
+  import.meta.env.VITE_USE_MOCK_API === 'true' ||
+  (!import.meta.env.VITE_USE_MOCK_API && !import.meta.env.PROD)
 
 const STORAGE_KEYS = {
   session: 'inqora.session',
@@ -378,7 +380,11 @@ const mockApi = {
 // Live backend implementation (used once MONGO_URI / Razorpay are wired)
 // ---------------------------------------------------------------------------
 
-const http = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' })
+const http = axios.create({
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD ? 'https://inqora-hao6.onrender.com/api' : '/api')
+})
 
 http.interceptors.request.use((config) => {
   const session = read(STORAGE_KEYS.session, null)
